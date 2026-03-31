@@ -1,0 +1,28 @@
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated outputs
+outputs/
+
+# Local databases and exports
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw and intermediate data artifacts
+data/raw/
+data/interim/
+
+# Keep processed data structure but ignore generated exports if they grow later
+data/processed/sql_exports/
