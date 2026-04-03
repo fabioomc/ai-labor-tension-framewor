@@ -26,31 +26,39 @@ The AI Labor Tension Framework integrates these dimensions to provide a more com
 
 # Framework Overview
 
-The framework is organized into five analytical layers.
+The framework is organized into five computational layers.
 
-## 1. Task Layer
+## 1. Data Pipeline
+
+- source cleaning
+- occupational harmonization
+- baseline processed inputs
+
+## 2. Base Modules
 
 - **Exposure**
 - **AI Integration Potential**
-
-## 2. Derived Metrics
-
-- **Task Displacement Pressure**
-
-## 3. Labor Market Structure
-
 - **Market Pressure**
 - **Entry Barrier**
-
-## 4. Temporal Dynamics
-
-- **Temporal Pressure**
-
-## 5. Economic Impact
-
 - **Economic Stakes**
 
-Each layer captures a different dimension of how technological change interacts with occupations.
+## 3. Derived Metrics
+
+- **Task Displacement Pressure**
+- **Temporal Pressure**
+
+## 4. Semantic Integration
+
+- integrated framework occupational base
+- quadrants, regions, bands, and flags
+- SQLite and SQL semantic views
+
+## 5. Analysis & Visualization
+
+- map interpretation
+- heterogeneity analysis
+- macro-group and representative occupation analysis
+- figures and findings
 
 ---
 
@@ -181,24 +189,23 @@ This dimension captures the **scale of potential economic disruption**.
 
 ---
 
-# Main Visualization
+# Main Visualization Logic
 
-The framework produces an **AI Labor Regime Map**, which places occupations within a two-dimensional space.
+The interpretive core of the framework is built around two primary maps:
 
-- X-axis: **Exposure**
-- Y-axis: **AI Integration Potential**
+- **AI Labor Map**
+  - X-axis: **Exposure**
+  - Y-axis: **AI Integration Potential**
 
-Illustrative quadrants include:
+- **Temporal Pressure Map**
+  - X-axis: **Exposure**
+  - Y-axis: **Institutional Friction**
 
-- high Exposure + low AI Integration Potential -> displacement-oriented occupations
-- high Exposure + high AI Integration Potential -> augmentation-oriented occupations
-- low Exposure + high AI Integration Potential -> human-centered occupations with strong AI support potential
-- low Exposure + low AI Integration Potential -> lower immediate AI pressure occupations
+These maps are interpreted with contextual overlays such as:
 
-Additional attributes may include:
-
-- point size -> employment size
-- point color -> wage level
+- `market_pressure`
+- `entry_barrier`
+- `economic_stakes`
 
 ---
 
@@ -241,7 +248,7 @@ All datasets are aligned using **SOC codes (Standard Occupational Classification
 
 The project follows a modular data science pipeline architecture.
 
-`Data Pipeline -> Base Modules -> Derived Metrics -> Framework Integration -> Visualization`
+`Data Pipeline -> Base Modules -> Derived Metrics -> Semantic Integration -> Analysis & Visualization`
 
 ---
 
@@ -291,6 +298,11 @@ Module documentation:
 - `docs/modules/temporal_pressure.md`
 - `docs/modules/economic_stakes.md`
 
+Framework integration and analysis documentation:
+
+- `docs/semantic_integration/`
+- `docs/analysis_visualization/`
+
 ---
 
 # Project Status
@@ -303,8 +315,8 @@ Current priorities include:
 
 - aligning high-level documentation with module specifications
 - validating notebook implementations against module definitions
-- integrating module outputs into a unified framework dataset
-- generating comparative visualizations
+- integrating module outputs into a unified semantic framework dataset
+- building the main analysis and visualization layer
 
 ---
 

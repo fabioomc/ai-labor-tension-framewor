@@ -1,0 +1,27 @@
+create view if not exists vw_framework_segments as
+select
+    soc_code_base,
+    occupation_title,
+    macro_occupational_group,
+    representative_occupation_flag,
+    representative_occupation_label,
+    regime_quadrant,
+    regime_region,
+    temporal_map_quadrant,
+    temporal_map_region,
+    primary_map_quadrant_combination,
+    integrated_pressure_quadrant,
+    integrated_pressure_region,
+    exposure_band,
+    ai_integration_potential_band,
+    institutional_friction_band,
+    market_pressure_band,
+    entry_barrier_band,
+    economic_stakes_band,
+    task_displacement_pressure_band,
+    temporal_pressure_band,
+    high_market_pressure_flag,
+    low_market_pressure_flag,
+    high_entry_barrier_flag,
+    systemic_importance_flag
+from vw_framework_occupational_base;

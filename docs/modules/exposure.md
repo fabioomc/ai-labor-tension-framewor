@@ -590,4 +590,4 @@ It is used as a core input for several analytical components of the framework, i
 Task Displacement Pressure  
 Temporal Pressure  
 
-It also serves as a primary axis in the **AI Labor Regime Map** visualization.
+It also serves as a primary axis in the **AI Labor Map** visualization.

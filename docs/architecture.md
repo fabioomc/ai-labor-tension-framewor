@@ -51,9 +51,10 @@ Provides two forms of implementation support:
 Locations:
 
 - `docs/data_pipeline/data_pipeline.md`
-- `docs/methodological_notes/`
 - `docs/modules/`
-- `docs/layer_4/`
+- `docs/modules/methodological_notes/`
+- `docs/semantic_integration/`
+- `docs/analysis_visualization/`
 
 Together, these documents connect the conceptual framework to the actual data pipeline and module implementation.
 
@@ -92,6 +93,8 @@ ai-labor-tension-framework/
     01_data_pipeline/
     02_modules/
     03_analysis/
+    04_semantic_integration/
+    05_analysis_visualization/
   src/
     modules/
   docs/
@@ -100,14 +103,18 @@ ai-labor-tension-framework/
     architecture.md
     data_pipeline/
       data_pipeline.md
-    layer_4/
+    semantic_integration/
+      README.md
+      framework_integration.md
+      methodological_notes.md
+      regime_logic.md
+      sql_architecture.md
+    analysis_visualization/
       README.md
       analysis_design.md
-      layer_4_framework_integration.md
-      layer_4_regime_logic.md
-      layer_4_sql_architecture.md
-    methodological_notes/
+      exploration_workflow.md
     modules/
+      methodological_notes/
   outputs/
   README.md
 ```
@@ -208,7 +215,7 @@ Future framework-level integration is expected to expand this layer.
 Current Layer 4 outputs include:
 
 - `framework_occupational_base.csv`
-- `ai_labor_regime_map_dataset.csv`
+- `ai_labor_map_dataset.csv`
 - `temporal_pressure_map_dataset.csv`
 - `integrated_pressure_map_dataset.csv`
 
@@ -294,7 +301,7 @@ This table serves as the main labeling and merge reference across notebooks and 
 
 # 6. Notebook Architecture
 
-The current implementation is organized into three notebook layers.
+The current implementation is organized into five notebook layers.
 
 ## 01_data_pipeline
 
@@ -358,7 +365,49 @@ Current notebooks:
 - `ai_integration_potential/ai_integration_potential_analysis.ipynb`
 - `labor_market/labor_market_analysis.ipynb`
 
-This layer provides empirical support for the methodological decisions recorded in `docs/methodological_notes/`.
+This layer provides empirical support for the methodological decisions recorded in `docs/modules/methodological_notes/`.
+
+---
+
+## 04_semantic_integration
+
+Located in:
+
+`notebooks/04_semantic_integration/`
+
+Purpose:
+
+- represent the semantic integration layer of the framework
+- bridge scripts, processed datasets, and SQL views
+- document that Layer 4 is infrastructure-led rather than notebook-led
+
+This layer does not currently depend on a main working notebook.
+
+Its operational logic lives primarily in:
+
+- `scripts/build_layer_4_datasets.py`
+- `scripts/build_sqlite_db.py`
+- `sql/01_base/`
+- `sql/02_views/`
+
+---
+
+## 05_analysis_visualization
+
+Located in:
+
+`notebooks/05_analysis_visualization/`
+
+Purpose:
+
+- analyze the two primary framework maps
+- interpret contextual overlays and heterogeneity
+- review macro groups and representative occupations
+- assemble final findings and visualization logic
+
+Current notebook:
+
+- `01_framework_analysis_visualization.ipynb`
 
 ---
 
@@ -462,39 +511,40 @@ This layer also makes use of internal components such as Institutional Friction.
 
 ---
 
-## Layer 4 - Framework Integration / Analysis
+## Layer 4 - Semantic Integration
 
 Responsible for:
 
 - consolidating module outputs into an integrated framework-level dataset
-- analyzing interactions between modules
-- building regime structure and comparative interpretation
-- supporting clustering, PCA, quadrants, and regime analysis
+- defining framework-level quadrants, regions, bands, and semantic fields
+- materializing the SQLite and SQL semantic layer
+- exposing stable analytical views for downstream analysis
 
-This layer is the next major analytical stage of the project.
+This layer is infrastructure-oriented. It is where the framework becomes a stable analytical data model.
 
-It is also the layer where a future **SQL-based analytical support layer** is expected to enter most strongly, especially for:
+This is also the layer where the **SQL semantic layer** enters most strongly, especially for:
 
 - joins
 - analytical views
 - intermediate tables
-- cross-module queries
-- datasets for visualization
+- notebook-facing semantic access
 
-At this stage, SQL is planned as a **complementary relational analysis layer**, not as a replacement for the Python notebook workflow.
+At this stage, SQL is treated as a **semantic backbone**, not as the main interpretive workspace.
 
 ---
 
-## Layer 5 - Visualization
+## Layer 5 - Analysis & Visualization
 
-Responsible for transforming integrated framework outputs into interpretable analytical views.
+Responsible for transforming semantic integration outputs into interpretable analysis, findings, and visual communication.
 
-Planned outputs include:
+Main outputs include:
 
-- AI Labor Regime Map
-- quadrant-based visualizations
-- rankings and comparison tables
-- framework-level analytical figures
+- AI Labor Map
+- Temporal Pressure Map
+- quadrant-by-quadrant interpretation
+- heterogeneity checks
+- macro-group and representative occupation analysis
+- framework-level analytical figures and findings
 
 This layer will be fed by outputs from Layer 4.
 
@@ -589,7 +639,7 @@ Each module is currently supported by three implementation layers:
 1. `docs/modules/`
    provides the formal conceptual and methodological definition
 
-2. `docs/methodological_notes/`
+2. `docs/modules/methodological_notes/`
    records the development path, discarded alternatives, and rationale for final specification
 
 3. `notebooks/03_analysis/`
@@ -628,9 +678,8 @@ At this stage, the most important priority is not code refactoring, but preservi
 
 Planned future extensions include:
 
-- integrated framework dataset construction
-- framework-level analytical notebooks
-- SQL support for integration and analytical querying
+- further stabilization of semantic integration outputs
+- richer framework-level analytical notebooks
 - visualization datasets and dashboard outputs
 - later migration of stable logic into `src` when the framework is sufficiently settled
 
